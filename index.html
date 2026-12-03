@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="МаркетПлюс — одежда, обувь и техника по доступным ценам. Заказы через Telegram.">
+<title>МаркетПлюс — магазин одежды и техники</title>
+
+<style>
+:root {
+  --orange: #ff6b22;
+  --dark: #171717;
+  --light: #f7f7f7;
+  --gray: #777;
+  --white: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: min(1150px, 92%);
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  background: var(--dark);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: var(--orange);
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--orange);
+  color: white;
+  padding: 14px 22px;
+  border-radius: 9px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn:hover {
+  background: #e95710;
+  transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 40%, #54301e 0%, transparent 35%),
+    linear-gradient(120deg, #171717, #292929);
+  color: white;
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.hero-label {
+  display: inline-block;
+  color: var(--orange);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 75px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+  margin-bottom: 25px;
+  color: white;
+}
+
+h1 span {
+  color: var(--orange);
+}
+
+.hero p {
+  color: #ccc;
+  font-size: 18px;
+  line-height: 1.7;
+  max-width: 580px;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.btn-outline {
+  border: 1px solid #777;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 9px;
+}
+
+.btn-outline:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+/* ADVANTAGES */
+
+.advantages {
+  background: white;
+  padding: 25px 0;
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.advantage {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.advantage span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+/* SECTION */
+
+section {
+  padding: 85px 0;
+}
+
+.section-label {
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(30px, 5vw, 43px);
+  letter-spacing: -1px;
+  margin-bottom: 15px;
+}
+
+.section-description {
+  color: var(--gray);
+  margin-bottom: 35px;
+  line-height: 1.7;
+}
+
+/* CATALOG */
+
+.catalog {
+  background: #f7f7f7;
+}
+
+.catalog-tools {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.search {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+}
+
+.search:focus {
+  border-color: var(--orange);
+}
+
+.filter {
+  padding: 13px 15px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.product {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  overflow: hidden;
+  transition: .25s;
+}
+
+.product:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.07);
+}
+
+.product-image {
+  height: 185px;
+  background: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+}
+
+.product-info {
+  padding: 22px;
+}
+
+.product-category {
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.product h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.product-price {
+  font-size: 23px;
+  font-weight: 900;
+  margin: 15px 0;
+}
+
+.product .btn {
+  width: 100%;
+}
+
+.empty {
+  display: none;
+  text-align: center;
+  padding: 30px;
+  color: var(--gray);
+}
+
+/* ABOUT */
+
+.about {
+  background: white;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about-text {
+  color: #666;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.about-text p {
+  margin-bottom: 17px;
+}
+
+.about-card {
+  background: #171717;
+  color: white;
+  padding: 35px;
+  border-radius: 16px;
+}
+
+.about-card h3 {
+  font-size: 25px;
+  margin-bottom: 20px;
+}
+
+.about-card p {
+  color: #ccc;
+  line-height: 1.8;
+}
+
+/* ORDER */
+
+.order {
+  background: #171717;
+  color: white;
+}
+
+.order-box {
+  max-width: 750px;
+  margin: auto;
+  text-align: center;
+}
+
+.order-box h2 {
+  font-size: clamp(30px, 5vw, 44px);
+  margin-bottom: 20px;
+}
+
+.order-box p {
+  color: #ccc;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* CONTACTS */
+
+.contacts {
+  background: white;
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.contact-card {
+  padding: 30px;
+  background: #f7f7f7;
+  border-radius: 13px;
+}
+
+.contact-card span {
+  font-size: 30px;
+}
+
+.contact-card h3 {
+  margin: 12px 0;
+}
+
+.contact-card p {
+  color: var(--gray);
+  margin-bottom: 15px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #111;
+  color: white;
+  padding: 30px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer p {
+  color: #999;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  .nav-links {
+    display: none;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 550px) {
+  .hero {
+    padding: 75px 0;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .advantages-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .contacts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .hero-buttons a {
+    text-align: center;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .nav > .btn {
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+
+  h1 {
+    letter-spacing: -2px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ШАПКА -->
+
+<header>
+  <div class="container nav">
+
+    <a href="#" class="logo">
+      Маркет<span>Плюс</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О магазине</a>
+      <a href="#order">Как заказать</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a class="btn" href="https://t.me/kayn4kk" target="_blank">
+      Заказать
+    </a>
+
+  </div>
+</header>
+
+<main>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="hero-label">
+        ДОБРО ПОЖАЛОВАТЬ В МАРКЕТПЛЮС
+      </div>
+
+      <h1>
+        Привет! Это магазин одежды
+        <span>МаркетПлюс!</span>
+      </h1>
+
+      <p>
+        Одежда, обувь и различная техника
+        по самым вкусным ценам!
+        Выбирай товары, находи то, что нравится,
+        и оформляй заказ через Telegram.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#catalog" class="btn">
+          Смотреть каталог →
+        </a>
+
+        <a href="https://t.me/kayn4kk"
+           class="btn-outline" target="_blank">
+          Написать в Telegram
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ПРЕИМУЩЕСТВА -->
+
+<div class="advantages">
+  <div class="container advantages-grid">
+
+    <div class="advantage">
+      <span>🛍️</span>
+      Большой выбор товаров
+    </div>
+
+    <div class="advantage">
+      <span>🔥</span>
+      Вкусные цены
+    </div>
+
+    <div class="advantage">
+      <span>📲</span>
+      Заказ через Telegram
+    </div>
+
+  </div>
+</div>
+
+<!-- КАТАЛОГ -->
+
+<section class="catalog" id="catalog">
+  <div class="container">
+
+    <div class="section-label">НАШ АССОРТИМЕНТ</div>
+
+    <h2 class="section-title">
+      Каталог товаров
+    </h2>
+
+    <p class="section-description">
+      Выбирай понравившуюся категорию и
+      заказывай товар прямо в Telegram.
+      Цены указаны от указанной стоимости.
+    </p>
+
+    <div class="catalog-tools">
+
+      <input
+        type="search"
+        class="search"
+        id="search"
+        placeholder="🔍 Поиск товара..."
+        aria-label="Поиск товара"
+      >
+
+      <select class="filter" id="filter">
+        <option value="all">Все товары</option>
+        <option value="clothes">Одежда</option>
+        <option value="accessories">Аксессуары</option>
+        <option value="shoes">Обувь</option>
+        <option value="tech">Техника</option>
+      </select>
+
+    </div>
+
+    <div class="products-grid" id="products">
+
+      <article class="product" data-category="clothes">
+        <div class="product-image">👕</div>
+        <div class="product-info">
+          <div class="product-category">Одежда</div>
+          <h3>Кофты мужские и женские</h3>
+          <p>Стильные кофты на каждый день.</p>
+          <div class="product-price">от 1 800 ₽</div>
+          <a class="btn order-link" href="https://t.me/kayn4kk"
+             target="_blank" data-product="Кофты">
+            Заказать
+          </a>
+        </div>
+      </article>
+
+      <article class="product" data-category="clothes">
+        <div class="product-image">🧥</div>
+        <div class="product-info">
+          <div class="product-category">Одежда</div>
+          <h3>Куртки мужские и женские</h3>
+          <p>Куртки для стильного образа.</p>
+          <div class="product-price">от 3 000 ₽</div>
+          <a class="btn order-link" href="https://t.me/kayn4kk"
+             target="_blank" data-product="Куртки">
+            Заказать
+          </a>
+        </div>
+      </article>
+
+      <article class="product" data-category="accessories">
+        <div class="product-image">🧢</div>
+        <div class="product-info">
+          <div class="product-category">Аксессуары</div>
+          <h3>Шапки</h3>
+          <p>Удобные и стильные головные уборы.</p>
+          <div class="product-price">от 400 ₽</div>
+          <a class="btn order-link" href="https://t.me/kayn4kk"
+             target="_blank" data-product="Шапки">
+            Заказать
+          </a>
+        </div>
+      </article>
+
+      <article class="product" data-category="clothes">
+        <div class="product-image">👔</div>
+        <div class="product-info">
+          <div class="product-category">Одежда</div>
+          <h3>Водолазки</h3>
+          <p>Базовая одежда для любого гардероба.</p>
+          <div class="product-price">от 1 200 ₽</div>
+          <a class="btn order-link" href="https://t.me/kayn4kk"
+             target="_blank" data-product="Водолазки">
+            Заказать
+          </a>
+        </div>
+      </article>
+
+      <article class="product" data-category="clothes">
+        <div class="product-image">👖</div>
+        <div class="product-info">
+          <div class="product-category">Одежда</div>
+          <h3>Штаны</h3>
+          <p>Комфортные модели на каждый день.</p>
+          <div class="product-price">от 1 000 ₽</div>
+          <a class="btn order-link" href="https://t.me/kayn4kk"
+             target="_blank" data-product="Штаны">
+            Заказать
+          </a>
+        </div>
+      </article>
+
+      <article class="product" data-category="clothes">
+        <div class="product-image">👖</div>
+        <div class="product-info">
+          <div class="product-category">Одежда</div>
+          <h3>Джинсы</h3>
+          <p>Универсальная классика для любого стиля.</p>
+          <div class="product-price">от 1 650 ₽</div>
+          <a class="btn order-link" href="https://t.me/kayn4kk"
+             target="_blank" data-product="Джинсы">
+            Заказать
+          </a>
+        </div>
+      </article>
+
+      <article class="product" data-category="clothes">
+        <div class="product-image">🩲</div>
+        <div class="product-info">
+          <div class="product-category">Одежда</div>
+          <h3>Нижнее бельё</h3>
+          <p>Базовые вещи для повседневного комфорта.</p>
+          <div class="product-price">от 300 ₽</div>
+          <a class="btn order-link" href="https://t.me/kayn4kk"
+             target="_blank" data-product="Нижнее бельё">
+            Заказать
+          </a>
+        </div>
+      </article>
+
+      <article class="product" data-category="shoes">
+        <div class="product-image">👟</div>
+        <div class="product-info">
+          <div class="product-category">Обувь</div>
+          <h3>Обувь</h3>
+          <p>Обувь для разных сезонов и образов.</p>
+          <div class="product-price">от 2 500 ₽</div>
+          <a class="btn order-link" href="https://t.me/kayn4kk"
+             target="_blank" data-product="Обувь">
+            Заказать
+          </a>
+        </div>
+      </article>
+
+      <article class="product" data-category="tech">
+        <div class="product-image">🎧</div>
+        <div class="product-info">
+          <div class="product-category">Техника</div>
+          <h3>Различная техника</h3>
+          <p>Разнообразные устройства и аксессуары.</p>
+          <div class="product-price">от 250 ₽</div>
+          <a class="btn order-link" href="https://t.me/kayn4kk"
+             target="_blank" data-product="Техника">
+            Заказать
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty" id="empty">
+      Ничего не найдено. Попробуйте другой запрос.
+    </div>
+
+  </div>
+</section>
+
+<!-- О МАГАЗИНЕ -->
+
+<section class="about" id="about">
+  <div class="container">
+
+    <div class="about-grid">
+
+      <div>
+        <div class="section-label">О НАС</div>
+
+        <h2 class="section-title">
+          МаркетПлюс — всё по вкусным ценам!
+        </h2>
+
+        <div class="about-text">
+          <p>
+            Добро пожаловать в МаркетПлюс!
+            Здесь можно найти одежду для мужчин
+            и женщин, обувь, аксессуары и различную технику.
+          </p>
+
+          <p>
+            Наша идея — предложить разнообразные товары
+            по доступным ценам.
+          </p>
+
+          <p>
+            Если заинтересовал какой-либо товар,
+            напиши нам в Telegram.
+            Поможем уточнить наличие, варианты
+            и подробности заказа.
+          </p>
+        </div>
+
+        <a href="https://t.me/kayn4kk" target="_blank"
+           class="btn">
+          Связаться с нами →
+        </a>
+      </div>
+
+      <div class="about-card">
+        <h3>Почему МаркетПлюс?</h3>
+
+        <p>
+          🛍️ Разнообразие товаров
+          <br><br>
+          💰 Доступные стартовые цены
+          <br><br>
+          👕 Мужская и женская одежда
+          <br><br>
+          👟 Обувь и аксессуары
+          <br><br>
+          📱 Удобное оформление заказа
+          <br><br>
+          💬 Общение напрямую через Telegram
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- КАК ЗАКАЗАТЬ -->
+
+<section class="order" id="order">
+  <div class="container">
+
+    <div class="order-box">
+
+      <div class="section-label">
+        ПРОСТО И УДОБНО
+      </div>
+
+      <h2>Как сделать заказ?</h2>
+
+      <p>
+        1. Выбери понравившийся товар в каталоге.
+        <br>
+        2. Нажми кнопку «Заказать».
+        <br>
+        3. Напиши нам в Telegram.
+        <br>
+        4. Уточни наличие, размер, цвет и детали покупки.
+        <br>
+        5. Согласуй заказ с продавцом.
+      </p>
+
+      <a href="https://t.me/kayn4kk"
+         target="_blank" class="btn">
+        Перейти в Telegram →
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+
+<section class="contacts" id="contacts">
+  <div class="container">
+
+    <div class="section-label">МЫ НА СВЯЗИ</div>
+
+    <h2 class="section-title">
+      Контакты
+    </h2>
+
+    <p class="section-description">
+      Есть вопросы или хочешь сделать заказ?
+      Свяжись с нами удобным способом.
+    </p>
+
+    <div class="contacts-grid">
+
+      <div class="contact-card">
+        <span>📱</span>
+        <h3>Телефон</h3>
+        <p>Связь по телефону</p>
+        <a href="tel:+79867455705" class="btn">
+          8 986 745-57-05
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <span>✈️</span>
+        <h3>Telegram</h3>
+        <p>Заказы и вопросы</p>
+        <a href="https://t.me/kayn4kk"
+           target="_blank" class="btn">
+          @kayn4kk
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ПОДВАЛ -->
+
+<footer>
+  <div class="container footer-content">
+
+    <div>
+      <a href="#" class="logo">
+        Маркет<span>Плюс</span>
+      </a>
+      <p>Магазин одежды, обуви и техники.</p>
+    </div>
+
+    <p>
+      © 2026 МаркетПлюс. Все права защищены.
+    </p>
+
+    <a href="https://t.me/kayn4kk"
+       target="_blank">
+      Telegram: @kayn4kk
+    </a>
+
+  </div>
+</footer>
+
+<script>
+  // ПОИСК И ФИЛЬТРАЦИЯ ТОВАРОВ
+
+  const search = document.getElementById("search");
+  const filter = document.getElementById("filter");
+  const products = document.querySelectorAll(".product");
+  const empty = document.getElementById("empty");
+
+  function filterProducts() {
+    const query = search.value.toLowerCase().trim();
+    const category = filter.value;
+    let visible = 0;
+
+    products.forEach(product => {
+      const name = product.innerText.toLowerCase();
+      const productCategory = product.dataset.category;
+
+      const matchesSearch = name.includes(query);
+      const matchesCategory =
+        category === "all" || productCategory === category;
+
+      const show = matchesSearch && matchesCategory;
+
+      product.style.display = show ? "" : "none";
+
+      if (show) visible++;
+    });
+
+    empty.style.display = visible ? "none" : "block";
+  }
+
+  search.addEventListener("input", filterProducts);
+  filter.addEventListener("change", filterProducts);
+
+  // ПЕРЕХОД В TELEGRAM С НАЗВАНИЕМ ТОВАРА
+
+  document.querySelectorAll(".order-link").forEach(button => {
+    const product = button.dataset.product;
+
+    const message = encodeURIComponent(
+      "Здравствуйте! Хочу заказать товар: " + product +
+      ". Подскажите, пожалуйста, наличие и подробности."
+    );
+
+    button.href = "https://t.me/kayn4kk?text=" + message;
+  });
+</script>
+
+</body>
+</html>
