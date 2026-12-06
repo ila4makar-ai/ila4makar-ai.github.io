@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#111111">
-  <meta name="description" content="МаркетПлюс — одежда, обувь, аксессуары, парфюмерия и товары для дома по доступным ценам.">
+  <meta name="description" content="МаркетПлюс — одежда, обувь, техника, аксессуары и товары для дома по доступным ценам.">
   <title>МаркетПлюс — интернет-магазин</title>
 
   <style>
@@ -340,6 +340,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-top: auto;
     }
 
     .price {
@@ -557,9 +558,8 @@
         min-height: 150px;
       }
 
-      .header-contact {
-        padding: 9px 11px;
-        font-size: 11px;
+      .product-bottom {
+        flex-wrap: wrap;
       }
     }
   </style>
@@ -587,6 +587,7 @@
   </header>
 
   <main>
+
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-content">
@@ -687,9 +688,7 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 1 800 ₽</div>
-                <button class="order-btn" data-product="Кофты">
-                  Заказать
-                </button>
+                <button class="order-btn" data-product="Кофты">Заказать</button>
               </div>
             </div>
           </article>
@@ -704,9 +703,7 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 3 000 ₽</div>
-                <button class="order-btn" data-product="Куртки">
-                  Заказать
-                </button>
+                <button class="order-btn" data-product="Куртки">Заказать</button>
               </div>
             </div>
           </article>
@@ -721,9 +718,7 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 400 ₽</div>
-                <button class="order-btn" data-product="Головные уборы">
-                  Заказать
-                </button>
+                <button class="order-btn" data-product="Головные уборы">Заказать</button>
               </div>
             </div>
           </article>
@@ -738,9 +733,7 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 1 200 ₽</div>
-                <button class="order-btn" data-product="Водолазки">
-                  Заказать
-                </button>
+                <button class="order-btn" data-product="Водолазки">Заказать</button>
               </div>
             </div>
           </article>
@@ -755,9 +748,7 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 1 000 ₽</div>
-                <button class="order-btn" data-product="Штаны">
-                  Заказать
-                </button>
+                <button class="order-btn" data-product="Штаны">Заказать</button>
               </div>
             </div>
           </article>
@@ -772,9 +763,7 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 1 650 ₽</div>
-                <button class="order-btn" data-product="Джинсы">
-                  Заказать
-                </button>
+                <button class="order-btn" data-product="Джинсы">Заказать</button>
               </div>
             </div>
           </article>
@@ -789,9 +778,7 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 300 ₽</div>
-                <button class="order-btn" data-product="Нижнее бельё">
-                  Заказать
-                </button>
+                <button class="order-btn" data-product="Нижнее бельё">Заказать</button>
               </div>
             </div>
           </article>
@@ -806,9 +793,7 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 2 500 ₽</div>
-                <button class="order-btn" data-product="Обувь">
-                  Заказать
-                </button>
+                <button class="order-btn" data-product="Обувь">Заказать</button>
               </div>
             </div>
           </article>
@@ -823,7 +808,37 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 250 ₽</div>
-                <button class="order-btn" data-product="Различная техника">
+                <button class="order-btn" data-product="Различная техника">Заказать</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- НОВЫЙ ТОВАР: RAY-BAN META -->
+
+          <article class="product" data-category="tech">
+            <div class="product-image">🕶️</div>
+            <div class="product-info">
+              <div class="product-category">Умная электроника</div>
+              <h3>Ray-Ban Meta Premium реплика</h3>
+              <p class="product-description">
+                Умные очки в стиле Wayfarer с возможностью фото-
+                и видеосъёмки. Короткое нажатие на кнопку делает фото,
+                длинное нажатие запускает запись видео до 3 минут.
+                Также поддерживается голосовое управление командой
+                «Hey Meta, take a photo/video».
+                <br><br>
+                <strong>Качество и индикатор:</strong>
+                <br>
+                • Фото: 12 Мп.
+                <br>
+                • Видео: до 3K (Gen 2).
+                <br>
+                • Белый светодиодный индикатор горит во время записи.
+              </p>
+              <div class="product-bottom">
+                <div class="price">от 8 000 ₽</div>
+                <button class="order-btn"
+                        data-product="Ray-Ban Meta Premium реплика">
                   Заказать
                 </button>
               </div>
@@ -840,9 +855,7 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 200 ₽</div>
-                <button class="order-btn" data-product="Парфюмерия">
-                  Заказать
-                </button>
+                <button class="order-btn" data-product="Парфюмерия">Заказать</button>
               </div>
             </div>
           </article>
@@ -857,9 +870,7 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 300 ₽</div>
-                <button class="order-btn" data-product="Очки и аксессуары">
-                  Заказать
-                </button>
+                <button class="order-btn" data-product="Очки и аксессуары">Заказать</button>
               </div>
             </div>
           </article>
@@ -874,9 +885,7 @@
               </p>
               <div class="product-bottom">
                 <div class="price">от 160 ₽</div>
-                <button class="order-btn" data-product="Бытовая химия">
-                  Заказать
-                </button>
+                <button class="order-btn" data-product="Бытовая химия">Заказать</button>
               </div>
             </div>
           </article>
@@ -895,7 +904,7 @@
           <h2>О магазине <span>МаркетПлюс</span></h2>
           <p>
             МаркетПлюс — магазин, где можно найти одежду, обувь,
-            аксессуары, парфюмерию, бытовую химию и многое другое.
+            аксессуары, парфюмерию, бытовую химию, технику и многое другое.
           </p>
           <p>
             Мы стараемся предлагать разнообразные товары
@@ -940,6 +949,7 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <footer>
@@ -956,11 +966,9 @@
     const emptyMessage = document.getElementById("emptyMessage");
 
     function filterProducts() {
-      const searchText = searchInput.value
-        .trim()
-        .toLowerCase();
-
+      const searchText = searchInput.value.trim().toLowerCase();
       const selectedCategory = categorySelect.value;
+
       let visibleCount = 0;
 
       products.forEach(product => {
@@ -990,6 +998,7 @@
     document.querySelectorAll(".order-btn").forEach(button => {
       button.addEventListener("click", () => {
         const productName = button.dataset.product;
+
         const message =
           "Здравствуйте! Хочу заказать товар: " + productName;
 
