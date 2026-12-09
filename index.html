@@ -449,7 +449,7 @@
     function photos(sku, count) {
       return Array.from(
         { length: count },
-        (_, i) => `images/${sku}-${i + 1}.webp`
+        (_, i) => `./${sku}-${i + 1}.webp`
       );
     }
 
