@@ -1,1688 +1,974 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>МаркетПлюс — каталог товаров</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>МаркетПлюс — каталог</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
-
-body {
-    margin: 0;
-    background: #141519;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: #1d1e23;
-    border-bottom: 1px solid #303136;
-}
-
-nav {
-    max-width: 1180px;
-    margin: auto;
-    padding: 18px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-}
-
-.logo {
-    color: #ff932d;
-    font-size: 25px;
-    font-weight: 900;
-}
-
-.nav-links {
-    display: flex;
-    gap: 20px;
-    font-size: 14px;
-}
-
-.nav-links a:hover {
-    color: #ff932d;
-}
-
-main {
-    max-width: 1180px;
-    margin: auto;
-    padding: 25px 20px;
-}
-
-.hero {
-    background: linear-gradient(120deg, #30251d, #22242a);
-    border: 1px solid #33343a;
-    border-radius: 24px;
-    padding: 55px 30px;
-    margin-bottom: 35px;
-}
-
-.hero h1 {
-    font-size: clamp(28px, 5vw, 52px);
-    margin: 0 0 20px;
-}
-
-.hero p {
-    color: #d1d1d1;
-    line-height: 1.6;
-    margin-bottom: 25px;
-}
-
-h2 {
-    margin-top: 35px;
-    margin-bottom: 25px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.card {
-    background: #222328;
-    border: 1px solid #33343a;
-    border-radius: 16px;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    transition: border-color .2s, transform .2s;
-    min-width: 0;
-}
-
-.card:hover {
-    border-color: #ff932d;
-    transform: translateY(-3px);
-}
-
-.card h3 {
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-
-.emoji {
-    font-size: 48px;
-    text-align: center;
-    padding: 25px 10px;
-    background: #2c2d33;
-    border-radius: 12px;
-}
-
-.price {
-    color: #ff932d;
-    font-size: 24px;
-    font-weight: 900;
-}
-
-.btn,
-button {
-    border: 0;
-    border-radius: 10px;
-    background: #ff932d;
-    color: #171717;
-    padding: 13px 17px;
-    font: inherit;
-    font-weight: 700;
-    text-align: center;
-    cursor: pointer;
-    display: inline-block;
-    transition: background .2s;
-}
-
-.btn:hover,
-button:hover {
-    background: #ffad60;
-}
-
-.card .btn,
-.card > button {
-    margin-top: auto;
-}
-
-.secondary {
-    background: #353943;
-    color: white;
-}
-
-.secondary:hover {
-    background: #454953;
-}
-
-.toolbar {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-input {
-    width: 100%;
-    min-width: 0;
-    padding: 15px;
-    background: #22252c;
-    color: white;
-    border: 1px solid #393b42;
-    border-radius: 10px;
-    font-size: 15px;
-    outline: none;
-}
-
-input:focus {
-    border-color: #ff932d;
-}
-
-.cover {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 10px;
-    background: #303136;
-    cursor: pointer;
-    display: block;
-}
-
-.sku {
-    font-size: 12px;
-    color: #a5a5ad;
-}
-
-#sectionTitle {
-    margin: 20px 0;
-}
-
-#empty {
-    text-align: center;
-    color: #aaa;
-    padding: 35px;
-}
-
-#contacts {
-    margin-top: 45px;
-}
-
-#contacts .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-#contacts .card {
-    min-height: 100px;
-}
-
-#contacts a {
-    overflow-wrap: anywhere;
-}
-
-.telegram-name {
-    color: #55bfff;
-    font-family: monospace;
-    font-weight: 900;
-    font-size: 18px;
-}
-
-footer {
-    border-top: 1px solid #303136;
-    text-align: center;
-    color: #888;
-    font-size: 13px;
-    padding: 30px 15px;
-    margin-top: 25px;
-}
-
-dialog {
-    width: min(760px, 95vw);
-    max-height: 92vh;
-    overflow: auto;
-    border: 1px solid #414248;
-    border-radius: 20px;
-    background: #222328;
-    color: white;
-    padding: 20px;
-}
-
-dialog::backdrop {
-    background: rgba(0, 0, 0, .85);
-}
-
-.gallery {
-    width: 100%;
-    height: min(55vh, 480px);
-    object-fit: contain;
-    border-radius: 12px;
-    background: #303136;
-}
-
-.controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 12px 0;
-}
-
-.thumbs {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding: 5px 0;
-}
-
-.thumbs button {
-    flex-shrink: 0;
-    padding: 3px;
-    background: #393a40;
-}
-
-.thumbs button.active {
-    background: #ff932d;
-}
-
-.thumbs img {
-    width: 65px;
-    height: 65px;
-    object-fit: cover;
-    border-radius: 6px;
-    display: block;
-}
-
-#details {
-    color: #d1d1d1;
-    line-height: 1.7;
-    white-space: pre-line;
-}
-
-#close {
-    display: block;
-    margin-left: auto;
-}
-
-button:focus-visible,
-a:focus-visible {
-    outline: 3px solid #ffb56a;
-    outline-offset: 3px;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-@media (max-width: 950px) {
-    .grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+  <style>
+    * {
+      box-sizing: border-box;
     }
-}
 
-@media (max-width: 650px) {
+    body {
+      margin: 0;
+      background: #141519;
+      color: #fff;
+      font: 16px system-ui, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: #1e2025;
+      z-index: 2;
+      border-bottom: 1px solid #333;
+    }
+
+    nav, main, footer {
+      max-width: 1180px;
+      margin: auto;
+      padding: 20px;
+    }
+
     nav {
-        flex-wrap: wrap;
-        padding: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-weight: 600;
     }
 
     .logo {
-        font-size: 21px;
-    }
-
-    .nav-links {
-        gap: 12px;
-        font-size: 13px;
-    }
-
-    main {
-        padding: 15px;
+      font-size: 25px;
+      color: #ff9a38;
     }
 
     .hero {
-        padding: 30px 20px;
+      padding: 55px 25px;
+      background: linear-gradient(125deg, #30251d, #20232a);
+      border-radius: 24px;
+      margin: 12px 0 35px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 54px);
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      margin-top: 30px;
+    }
+
+    .muted {
+      color: #aeb3be;
     }
 
     .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 240px), 1fr)
+      );
+      gap: 16px;
     }
 
     .card {
-        padding: 10px;
-        gap: 10px;
+      background: #f7f7f8;
+      color: #20232a;
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .card h3 {
-        font-size: 14px;
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0;
+      color: #555;
     }
 
     .price {
-        font-size: 20px;
+      color: #a64b00;
+      font-weight: 800;
+      font-size: 23px;
     }
 
     .emoji {
-        font-size: 38px;
+      font-size: 44px;
+      background: #eceef1;
+      text-align: center;
+      padding: 22px;
+      border-radius: 12px;
     }
 
-    .btn,
-    button {
-        font-size: 13px;
-        padding: 11px 9px;
+    .btn, button {
+      background: #ff932d;
+      color: #181818;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .secondary {
+      background: #353943;
+      color: white;
+    }
+
+    .card .btn {
+      margin-top: auto;
     }
 
     .toolbar {
-        flex-wrap: wrap;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0;
     }
 
-    #contacts .grid {
-        grid-template-columns: 1fr;
+    input {
+      flex: 1;
+      min-width: 180px;
+      padding: 14px;
+      border: 1px solid #555;
+      border-radius: 10px;
+      background: #22252c;
+      color: white;
+      font: inherit;
+    }
+
+    .cover {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      background: white;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .sku {
+      color: #666;
+      font-size: 13px;
     }
 
     dialog {
-        padding: 12px;
+      border: 0;
+      border-radius: 18px;
+      width: min(760px, 95vw);
+      max-height: 92vh;
+      background: #f7f7f8;
+      color: #222;
+      padding: 18px;
+      overflow: auto;
     }
-}
-</style>
+
+    dialog::backdrop {
+      background: #000b;
+    }
+
+    .gallery {
+      width: 100%;
+      height: min(55vh, 480px);
+      object-fit: contain;
+      background: white;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      overflow: auto;
+    }
+
+    .thumbs button {
+      padding: 3px;
+      background: #ddd;
+      flex: none;
+    }
+
+    .thumbs img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    .thumbs .active {
+      background: #ff932d;
+    }
+
+    footer {
+      color: #aaa;
+      text-align: center;
+    }
+
+    #contacts .card a {
+      overflow-wrap: anywhere;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #ffb56a;
+      outline-offset: 3px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 540px) {
+      nav, main {
+        padding: 12px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .card {
+        padding: 10px;
+      }
+
+      .card h3 {
+        font-size: 15px;
+      }
+
+      .price {
+        font-size: 19px;
+      }
+
+      .btn, button {
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      #contacts .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 30px 18px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- ШАПКА САЙТА -->
+  <!-- ШАПКА САЙТА -->
 
-<header>
+  <header>
     <nav>
-        <a class="logo" href="#">
-            🛍️ МаркетПлюс
-        </a>
+      <a class="logo" href="#">МаркетПлюс</a>
 
-        <div class="nav-links">
-            <a href="#catalog">Каталог</a>
-            <a href="#contacts">Контакты</a>
-            <a href="https://t.me/marketPlus12z"
-               target="_blank"
-               rel="noopener">
-                Отзывы
-            </a>
-        </div>
+      <a href="#catalog">Каталог</a>
+
+      <a href="#contacts">Контакты</a>
+
+      <a href="https://t.me/marketPlus12z"
+         target="_blank"
+         rel="noopener">
+        Отзывы
+      </a>
     </nav>
-</header>
+  </header>
 
-<main>
+  <main>
 
-<!-- ПРИВЕТСТВИЕ -->
+    <!-- ПРИВЕТСТВИЕ -->
 
-<section class="hero">
-    <h1>Добро пожаловать в МаркетПлюс! 🛍️</h1>
+    <section class="hero">
+      <h1>Добро пожаловать в МаркетПлюс! 🛍️</h1>
 
-    <p>
-        Всё по самым вкусным ценам!
-        Одежда, обувь, техника, аксессуары
-        и многое другое.
-    </p>
+      <p>Всё по самым вкусным ценам!</p>
 
-    <a class="btn"
-       href="https://t.me/kronzzz"
-       target="_blank"
-       rel="noopener">
-        🚀 Заказать в Telegram
-    </a>
-</section>
+      <a class="btn" href="https://t.me/kronzzz">
+        Заказать в Telegram
+      </a>
+    </section>
 
-<!-- КАТАЛОГ -->
+    <!-- КАТАЛОГ -->
 
-<section id="catalog">
+    <section id="catalog">
+      <h2>📦 Каталог</h2>
 
-    <h2>📦 Каталог товаров</h2>
-
-    <div class="toolbar">
-
+      <div class="toolbar">
         <input
-            id="search"
-            type="search"
-            placeholder="🔍 Поиск по названию или артикулу"
-            aria-label="Поиск товаров"
+          id="search"
+          type="search"
+          placeholder="Поиск по названию или артикулу"
+          aria-label="Поиск"
         >
 
-        <button id="back" class="secondary" hidden>
-            ← Все категории
+        <button class="secondary" id="back" hidden>
+          ← Все категории
         </button>
+      </div>
 
-    </div>
+      <h3 id="sectionTitle">Все категории</h3>
 
-    <h3 id="sectionTitle">Все категории</h3>
+      <div class="grid" id="cards"></div>
 
-    <div class="grid" id="cards"></div>
+      <p id="empty" hidden>
+        Ничего не найдено.
+      </p>
+    </section>
 
-    <p id="empty" hidden>
-        🔍 Ничего не найдено.
-    </p>
+    <!-- КОНТАКТЫ -->
 
-</section>
+    <section id="contacts">
+      <h2>📞 Контакты</h2>
 
-<!-- КОНТАКТЫ -->
-
-<section id="contacts">
-
-    <h2>📞 Контакты</h2>
-
-    <div class="grid">
+      <div class="grid">
 
         <div class="card">
-            <h3>📱 Телефон</h3>
-            <a href="tel:+79867455705">
-                +7 986 745-57-05
-            </a>
+          Телефон
+          <a href="tel:+79867455705">
+            +7 986 745-57-05
+          </a>
         </div>
 
         <div class="card">
-            <h3>✈️ Telegram</h3>
-            <a class="telegram-name"
-               href="https://t.me/kronzzz"
-               target="_blank"
-               rel="noopener">
-                @kronzzz
-            </a>
+          Telegram
+          <a href="https://t.me/kronzzz">
+            <strong style="font-family: monospace">
+              @kronzzz
+            </strong>
+          </a>
         </div>
 
         <div class="card">
-            <h3>⭐ Отзывы</h3>
-            <a href="https://t.me/marketPlus12z"
-               target="_blank"
-               rel="noopener">
-                Читать отзывы покупателей
-            </a>
+          ⭐ Отзывы
+          <a href="https://t.me/marketPlus12z">
+            Читать отзывы
+          </a>
         </div>
 
-    </div>
+      </div>
+    </section>
 
-</section>
+  </main>
 
-</main>
+  <footer>
+    © 2026 МаркетПлюс
+  </footer>
 
-<footer>
-    © 2026 МаркетПлюс. Все права защищены.
-</footer>
+  <!-- ОКНО ПРОСМОТРА ТОВАРА -->
 
-<!-- ГАЛЕРЕЯ ТОВАРА -->
-
-<dialog id="modal">
+  <dialog id="modal">
 
     <button id="close" class="secondary">
-        ✕ Закрыть
+      ✕ Закрыть
     </button>
 
     <h2 id="productTitle"></h2>
 
-    <img id="large"
-         class="gallery"
-         alt="Фото товара">
+    <img class="gallery" id="large" alt="Фото товара">
 
     <div class="controls">
-
-        <button id="prev">❮</button>
-
-        <span id="counter"></span>
-
-        <button id="next">❯</button>
-
+      <button id="prev">←</button>
+      <span id="counter"></span>
+      <button id="next">→</button>
     </div>
 
     <div class="thumbs" id="thumbs"></div>
 
     <p id="details"></p>
+    <p class="sku" id="article"></p>
+    <p class="price" id="cost"></p>
 
-    <p id="article" class="sku"></p>
-
-    <p id="cost" class="price"></p>
-
-    <a id="order"
-       class="btn"
+    <a class="btn"
+       id="order"
        target="_blank"
        rel="noopener">
-        🚀 Заказать в Telegram
+      Заказать в Telegram
     </a>
 
-</dialog>
-
-<script>
-
-// ============================================
-// ВСЕ 17 КАТЕГОРИЙ
-// ============================================
-
-const categories = [
-
-    ["🧥", "Кофты мужские и женские", 1800],
-    ["🧥", "Куртки мужские и женские", 3000],
-    ["🧢", "Головные уборы", 400],
-    ["👕", "Водолазки", 1200],
-    ["👖", "Штаны", 1000],
-    ["👖", "Джинсы", 1650],
-    ["🩲", "Нижнее бельё", 300],
-    ["👟", "Обувь", 2500],
-    ["📱", "Различная техника", 250],
-    ["🌸", "Парфюмерия", 200],
-    ["🕶️", "Очки и аксессуары", 300],
-    ["🧴", "Бытовая химия", 160],
-    ["🚗", "Аксессуары для автомобиля", 250],
-    ["🏠", "Для дома", 320],
-    ["👜", "Сумки и ремни", 500],
-    ["🛠️", "Автотовары", 1000],
-    ["⌚", "Часы", 455]
-
-];
-
-// ============================================
-// ПАПКИ С ФОТОГРАФИЯМИ
-// ============================================
-
-const TECH_FOLDER = "./";
-const BAGS_FOLDER = "./Новая%20папка%203/";
-const HOME_FOLDER = "./home/";
-
-function photos(sku, count, folder = TECH_FOLDER) {
-
-    return Array.from(
-        { length: count },
-        (_, i) => `${folder}${sku}-${i + 1}.webp`
-    );
-
-}
-
-// ============================================
-// СОЗДАНИЕ ТОВАРА
-// ============================================
-
-function product(
-    sku,
-    name,
-    price,
-    count,
-    category,
-    folder,
-    desc = ""
-) {
-
-    return {
-        sku,
-        name,
-        price,
-        category,
-        desc,
-        photos: photos(sku, count, folder)
-    };
-
-}
-
-const TECH = "Различная техника";
-const BAGS = "Сумки и ремни";
-const HOME = "Для дома";
-
-// ============================================
-// ВСЕ ТОВАРЫ МАГАЗИНА
-// ============================================
-
-const products = [
-
-// ============================================
-// 📱 РАЗЛИЧНАЯ ТЕХНИКА
-// ============================================
-
-product(
-    285,
-    "Сушилка для обуви",
-    1559,
-    4,
-    TECH,
-    TECH_FOLDER,
-    "Сушилка для обуви. По данным поставщика: температура 48 °C, таймер, УФ-обработка."
-),
-
-product(
-    286,
-    "Беспроводная колонка JBL FLIP6 Premium реплика",
-    2999,
-    3,
-    TECH,
-    TECH_FOLDER,
-    "Заявленные характеристики: 30 Вт, Bluetooth 5.1, до 12 часов работы, IP67."
-),
-
-product(
-    287,
-    "AirPods Pro 4 Premium реплика",
-    1999,
-    6,
-    TECH,
-    TECH_FOLDER,
-    "Беспроводные наушники с зарядным кейсом. Заявлены шумоподавление и беспроводная зарядка."
-),
-
-product(
-    288,
-    "Беспроводной геймпад Sony PS4 Premium реплика",
-    1999,
-    2,
-    TECH,
-    TECH_FOLDER,
-    "Беспроводной игровой контроллер."
-),
-
-product(
-    289,
-    "Apple Watch 11 Premium реплика",
-    2399,
-    8,
-    TECH,
-    TECH_FOLDER,
-    "Смарт-часы. Таймер, секундомер и спортивные режимы."
-),
-
-product(
-    290,
-    "Buds Pro4 Premium реплика",
-    2499,
-    7,
-    TECH,
-    TECH_FOLDER,
-    "Беспроводные наушники с сенсорным управлением и зарядным кейсом USB-C."
-),
-
-product(
-    291,
-    "Геймпад Sony PS5 Premium реплика",
-    4999,
-    4,
-    TECH,
-    TECH_FOLDER,
-    "Игровой контроллер. Разные варианты оформления."
-),
-
-product(
-    292,
-    "Очки Ray-Ban Meta Wayfarer Gen 2 Premium реплика",
-    8559,
-    4,
-    TECH,
-    TECH_FOLDER,
-    "Очки с камерой для фото и видео. Характеристики уточняйте перед заказом."
-),
-
-product(
-    293,
-    "Стайлер Dyson Airwrap Complete Long HS08",
-    10590,
-    7,
-    TECH,
-    TECH_FOLDER,
-    "Стайлер для укладки волос с комплектом насадок."
-),
-
-product(
-    294,
-    "Наушники MAJOR 5 Premium реплика",
-    5500,
-    4,
-    TECH,
-    TECH_FOLDER,
-    "Накладные наушники."
-),
-
-product(
-    295,
-    "AirPods Pro 3 Premium реплика",
-    1560,
-    8,
-    TECH,
-    TECH_FOLDER,
-    "Беспроводные наушники с зарядным кейсом."
-),
-
-product(
-    296,
-    "Apple 5000 mAh",
-    1099,
-    4,
-    TECH,
-    TECH_FOLDER,
-    "Портативный внешний аккумулятор."
-),
-
-product(
-    297,
-    "Кабель Type-C",
-    450,
-    6,
-    TECH,
-    TECH_FOLDER,
-    "Кабель для зарядки устройств."
-),
-
-product(
-    298,
-    "Зарядка MagSafe Premium реплика",
-    459,
-    5,
-    TECH,
-    TECH_FOLDER,
-    "Магнитная беспроводная зарядка."
-),
-
-product(
-    299,
-    "Беспроводная зарядка 3 в 1",
-    1699,
-    3,
-    TECH,
-    TECH_FOLDER,
-    "Для совместимых смартфонов, часов и наушников."
-),
-
-product(
-    331,
-    "Кожаный кардхолдер Premium реплика",
-    600,
-    2,
-    TECH,
-    TECH_FOLDER,
-    "Магнитный держатель на 2–3 карты."
-),
-
-product(
-    332,
-    "Уличная камера видеонаблюдения",
-    3299,
-    6,
-    TECH,
-    TECH_FOLDER,
-    "Заявлено: 6 Мп, Wi-Fi, ночное видение, поворот 355°/90°, карта памяти до 128 ГБ."
-),
-
-product(
-    334,
-    "Чехол на AirPods 2, Pro, 3, 4 Premium реплика",
-    249,
-    3,
-    TECH,
-    TECH_FOLDER,
-    "Силиконовые чехлы разных цветов."
-),
-
-// ============================================
-// 👜 СУМКИ И РЕМНИ
-// ============================================
-
-product(
-    419,
-    "Рюкзак Nike красный Premium реплика",
-    1599,
-    4,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    418,
-    "Сумка Lacoste Premium реплика",
-    1799,
-    3,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    417,
-    "Сумка женская Coach Premium реплика",
-    3499,
-    3,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    416,
-    "Сумка женская Pinko Premium реплика",
-    3699,
-    2,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    415,
-    "Рюкзак Jordan Premium реплика",
-    2599,
-    2,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    414,
-    "Сумка Zara Premium реплика",
-    2000,
-    5,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    413,
-    "Сумка мужская Lacoste большая Premium реплика",
-    2499,
-    7,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    412,
-    "Сумка Amiri Premium реплика",
-    1499,
-    4,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    411,
-    "Сумка женская Guess Premium реплика",
-    2999,
-    7,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    410,
-    "Сумка большая Jordan замшевая Premium реплика",
-    3099,
-    3,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    40,
-    "Сумка мужская Lacoste, Hermes, Coach, Armani Premium реплика",
-    1799,
-    3,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    408,
-    "Сумка мужская Hermes Premium реплика",
-    2199,
-    8,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    407,
-    "Сумка Jordan Limited большая Premium реплика",
-    2999,
-    3,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    406,
-    "Сумка мужская Guess Premium реплика",
-    1749,
-    4,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    405,
-    "Сумка Goyard Premium реплика",
-    1799,
-    9,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    404,
-    "Сумка Karl Lagerfeld Premium реплика",
-    2499,
-    7,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    403,
-    "Сумка Burberry Premium реплика",
-    1699,
-    4,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    402,
-    "Сумка Christian Dior Premium реплика",
-    1999,
-    2,
-    BAGS,
-    BAGS_FOLDER
-),
-
-product(
-    401,
-    "Сумка Lacoste Premium реплика",
-    1700,
-    8,
-    BAGS,
-    BAGS_FOLDER,
-    "Компактная сумка с геометрическим узором, съёмным ремнём и карманом на молнии. Чёрная, синяя, зелёная и серая."
-),
-
-product(
-    400,
-    "Сумка Christian Dior Premium реплика",
-    2300,
-    4,
-    BAGS,
-    BAGS_FOLDER,
-    "Сумка с откидным клапаном и двумя передними карманами."
-),
-
-product(
-    420,
-    "Картхолдер Premium качество",
-    750,
-    2,
-    BAGS,
-    BAGS_FOLDER,
-    "Компактный картхолдер. Разные расцветки."
-),
-
-product(
-    421,
-    "Картхолдер Goyard Premium реплика",
-    699,
-    1,
-    BAGS,
-    BAGS_FOLDER,
-    "Картхолдер с геометрическим узором."
-),
-
-product(
-    422,
-    "Ремень Came up in the Drought Premium реплика",
-    1799,
-    2,
-    BAGS,
-    BAGS_FOLDER,
-    "Синий ремень с оригинальной по форме пряжкой."
-),
-
-product(
-    423,
-    "Ремень Versace Medusa Belt Premium реплика",
-    1199,
-    4,
-    BAGS,
-    BAGS_FOLDER,
-    "Ремень с пряжкой в виде головы Медузы. Чёрный и белый варианты."
-),
-
-product(
-    424,
-    "Кошелёк Lacoste, Prada, LV, Armani, Billionaire ORIGINAL",
-    4699,
-    9,
-    BAGS,
-    BAGS_FOLDER,
-    "Кошельки с отделениями для карт и купюр. Подлинность заявлена поставщиком, не проверена."
-),
-
-// ============================================
-// 🏠 ДЛЯ ДОМА — НОВЫЕ ТОВАРЫ
-// ============================================
-
-product(
-    151,
-    "Массажёр SO Massage°",
-    2399,
-    6,
-    HOME,
-    HOME_FOLDER,
-    `Электрический массажёр для шеи и плеч.
-
-Характеристики:
-• Аккумулятор — 2000 мА·ч.
-• Мощность — 10 Вт.
-• Напряжение — 5 В.
-• Вес — 760 г.
-• Зарядка USB Type-C.
-• Цвет — тёмно-зелёный.
-
-Характеристики по данным поставщика.`
-),
-
-product(
-    152,
-    "Генератор бензиновый инверторный ABFS 2750iS 230V / 2 кВт",
-    31999,
-    5,
-    HOME,
-    HOME_FOLDER,
-    `Портативный бензиновый инверторный генератор.
-
-Заявленные характеристики:
-• Мощность — 2 кВт.
-• Напряжение — 230 В.
-• Топливо — бензин.
-• Объём бака — 6,3 л.
-• Зарядка АКБ — 12 В.
-• Уровень шума — 68 дБ.
-• Вес — 18,8 кг.
-• Габариты — 500 × 275 × 470 мм.
-• Управление — пульт и Bluetooth.
-• Автоматический, электрический и ручной запуск.
-
-Комплектация:
-Провод к АКБ, пульт ДУ, масло 450 мл, воронка, свечной ключ, вороток, отвёртка и инструкция.
-
-Использовать только на открытом воздухе вдали от окон, дверей и вентиляционных отверстий.`
-),
-
-product(
-    153,
-    "Ёлка искусственная 150 см",
-    8800,
-    4,
-    HOME,
-    HOME_FOLDER,
-    `Искусственная новогодняя ёлка.
-
-• Высота — 150 см.
-• Цвет — зелёный.
-• Реалистичная хвоя.
-• Металлическая подставка.
-• Многократное использование.`
-),
-
-product(
-    154,
-    "Ёлка искусственная 180 см",
-    11200,
-    4,
-    HOME,
-    HOME_FOLDER,
-    `Искусственная новогодняя ёлка.
-
-• Высота — 180 см.
-• Цвет — зелёный.
-• Реалистичная хвоя.
-• Металлическая подставка.
-• Многократное использование.`
-),
-
-product(
-    155,
-    "Ёлка искусственная 240 см",
-    17899,
-    4,
-    HOME,
-    HOME_FOLDER,
-    `Искусственная новогодняя ёлка.
-
-• Высота — 240 см.
-• Цвет — зелёный.
-• Реалистичная хвоя.
-• Металлическая подставка.
-• Многократное использование.`
-)
-
-];
-
-// ============================================
-// ОСНОВНЫЕ ПЕРЕМЕННЫЕ
-// ============================================
-
-const $ = id => document.getElementById(id);
-
-let activeCategory = "";
-let currentProduct = null;
-let photoIndex = 0;
-
-const money = price =>
-    price.toLocaleString("ru-RU") + " ₽";
-
-// ============================================
-// ССЫЛКА ДЛЯ ЗАКАЗА
-// ============================================
-
-function orderLink(name, sku = "") {
-
-    const message =
-        "Здравствуйте! Хочу узнать о товаре: " +
-        name +
-        (sku ? " (арт. " + sku + ")" : "");
-
-    return "https://t.me/kronzzz?text=" +
-        encodeURIComponent(message);
-
-}
-
-// ============================================
-// ЗАГРУЗКА ФОТОГРАФИЙ
-// ============================================
-
-const placeholder =
-    "data:image/svg+xml;charset=UTF-8," +
-    encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg"
-             width="400"
-             height="400">
-            <rect width="100%"
-                  height="100%"
-                  fill="#303136"/>
-            <text x="50%"
-                  y="46%"
-                  text-anchor="middle"
-                  font-size="32"
-                  fill="#aaaaaa">📷</text>
-            <text x="50%"
-                  y="57%"
-                  text-anchor="middle"
-                  font-family="Arial"
-                  font-size="16"
-                  fill="#aaaaaa">
-                Фото недоступно
-            </text>
-        </svg>
-    `);
-
-function loadPhoto(img, src) {
-
-    img.onerror = null;
-
-    const filename = src.split("/").pop();
-
-    const variants = [
-        src,
-        "./" + filename,
-        "./Новая%20папка%203/" + filename,
-        "./Новая%20папка%20(2)/" + filename,
-        "./home/" + filename
+    <p class="sku">
+      Характеристики по данным поставщика.
+      Уточняйте наличие и совместимость.
+    </p>
+
+  </dialog>
+
+  <script>
+
+    // ========================================
+    // ВСЕ КАТЕГОРИИ МАГАЗИНА
+    // ========================================
+
+    const categories = [
+      ["🧥", "Кофты мужские и женские", 1800],
+      ["🧥", "Куртки мужские и женские", 3000],
+      ["🧢", "Головные уборы", 400],
+      ["👕", "Водолазки", 1200],
+      ["👖", "Штаны", 1000],
+      ["👖", "Джинсы", 1650],
+      ["🩲", "Нижнее бельё", 300],
+      ["👟", "Обувь", 2500],
+      ["📱", "Различная техника", 250],
+      ["🌸", "Парфюмерия", 200],
+      ["🕶️", "Очки и аксессуары", 300],
+      ["🧴", "Бытовая химия", 160],
+      ["🚗", "Автотовары и аксессуары", 250],
+      ["🏠", "Для дома", 320],
+      ["👜", "Сумки и ремни", 500],
+      ["⌚", "Часы", 455]
     ];
 
-    const unique = [...new Set(variants)];
+    // ========================================
+    // ПОДКЛЮЧЕНИЕ ФОТОГРАФИЙ
+    // ========================================
 
-    let attempt = 0;
-
-    img.onerror = function () {
-
-        attempt++;
-
-        if (attempt < unique.length) {
-
-            img.src = unique[attempt];
-
-        } else {
-
-            img.onerror = null;
-            img.src = placeholder;
-
-        }
-
-    };
-
-    img.src = unique[0];
-
-}
-
-// ============================================
-// ОТКРЫТИЕ КАТЕГОРИИ
-// ============================================
-
-function openCategory(name) {
-
-    activeCategory = name;
-
-    $("search").value = "";
-
-    render();
-
-    $("catalog").scrollIntoView({
-        behavior: "smooth"
-    });
-
-}
-
-// ============================================
-// КАРТОЧКИ КАТЕГОРИЙ
-// ============================================
-
-function renderCategory(category) {
-
-    const [emoji, name, price] = category;
-
-    const count = products.filter(
-        p => p.category === name
-    ).length;
-
-    const card = document.createElement("article");
-
-    card.className = "card";
-
-    card.innerHTML = `
-        <div class="emoji">${emoji}</div>
-
-        <h3>${name}</h3>
-
-        <div class="price">
-            от ${money(price)}
-        </div>
-
-        <span class="sku">
-            ${count ? "Товаров: " + count : "Уточняйте наличие"}
-        </span>
-    `;
-
-    if (count > 0) {
-
-        const button = document.createElement("button");
-
-        button.textContent = "Открыть каталог";
-
-        button.onclick = () => openCategory(name);
-
-        card.append(button);
-
-    } else {
-
-        const link = document.createElement("a");
-
-        link.className = "btn";
-
-        link.textContent = "Уточнить ассортимент";
-
-        link.href = orderLink(name);
-
-        link.target = "_blank";
-
-        link.rel = "noopener";
-
-        card.append(link);
-
+    function photos(sku, count) {
+      return Array.from(
+        { length: count },
+        (_, i) => `./${sku}-${i + 1}.webp`
+      );
     }
 
-    $("cards").append(card);
+    // ========================================
+    // ТОВАРЫ — РАЗЛИЧНАЯ ТЕХНИКА
+    // ========================================
 
-}
+    const products = [
+{"sku": 151, "name": "Массажёр SO Massage°", "price": 2399, "desc": "Массажёр для шеи и плеч. Аккумулятор 2000 мА·ч, мощность 10 Вт, 5 В, вес 760 г. USB Type-C.", "category": "Для дома", "photos": ["./home/151-1.webp", "./home/151-2.webp", "./home/151-3.webp", "./home/151-4.webp", "./home/151-5.webp", "./home/151-6.webp"]},
+{"sku": 152, "name": "Генератор бензиновый инверторный ABFS 2750iS 230V / 2 кВт", "price": 31999, "desc": "По данным поставщика: 2 кВт, 230 В, бак 6,3 л, зарядка АКБ 12 В, вес 18,8 кг. Использовать только на открытом воздухе вдали от окон и дверей.", "category": "Для дома", "photos": ["./home/152-1.webp", "./home/152-2.webp", "./home/152-3.webp", "./home/152-4.webp", "./home/152-5.webp"]},
+{"sku": 153, "name": "Ёлка искусственная 150 см", "price": 8800, "desc": "Зелёная искусственная ёлка с металлической подставкой. Высота 150 см.", "category": "Для дома", "photos": ["./home/153-1.webp", "./home/153-2.webp", "./home/153-3.webp", "./home/153-4.webp"]},
+{"sku": 154, "name": "Ёлка искусственная 180 см", "price": 11200, "desc": "Зелёная искусственная ёлка с металлической подставкой. Высота 180 см.", "category": "Для дома", "photos": ["./home/154-1.webp", "./home/154-2.webp", "./home/154-3.webp", "./home/154-4.webp"]},
+{"sku": 155, "name": "Ёлка искусственная 240 см", "price": 17899, "desc": "Зелёная искусственная ёлка с металлической подставкой. Высота 240 см.", "category": "Для дома", "photos": ["./home/155-1.webp", "./home/155-2.webp", "./home/155-3.webp", "./home/155-4.webp"]},
 
-// ============================================
-// КАРТОЧКИ ТОВАРОВ
-// ============================================
+{"sku": 401, "name": "Сумка Lacoste Premium реплика", "price": 1700, "desc": "Компактная сумка с геометрическим узором, съёмным ремнём и карманом на молнии. Чёрная, синяя, зелёная и серая.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/401-1.webp", "./Новая%20папка%203/401-2.webp", "./Новая%20папка%203/401-3.webp", "./Новая%20папка%203/401-4.webp", "./Новая%20папка%203/401-5.webp", "./Новая%20папка%203/401-6.webp", "./Новая%20папка%203/401-7.webp", "./Новая%20папка%203/401-8.webp"]},
+{"sku": 400, "name": "Сумка Christian Dior Premium реплика", "price": 2300, "desc": "Сумка с откидным клапаном, застёжкой и двумя передними карманами. Чёрная и чёрно-белая.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/400-1.webp", "./Новая%20папка%203/400-2.webp", "./Новая%20папка%203/400-3.webp", "./Новая%20папка%203/400-4.webp"]},
+{"sku": 420, "name": "Картхолдер Premium качество", "price": 750, "desc": "Компактный картхолдер с геометрическим узором. Пять расцветок на фото.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/420-1.webp", "./Новая%20папка%203/420-2.webp"]},
+{"sku": 421, "name": "Картхолдер Goyard Premium реплика", "price": 699, "desc": "Картхолдер с геометрическим узором. Десять расцветок на фото.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/421-1.webp"]},
+{"sku": 422, "name": "Ремень Came up in the Drought Premium реплика", "price": 1799, "desc": "Синий ремень с пряжкой в виде логотипа Internet Explorer.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/422-1.webp", "./Новая%20папка%203/422-2.webp"]},
+{"sku": 423, "name": "Ремень Versace Medusa Belt Premium реплика", "price": 1199, "desc": "Ремень с пряжкой в виде головы Медузы и тиснением. Чёрный и белый.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/423-1.webp", "./Новая%20папка%203/423-2.webp", "./Новая%20папка%203/423-3.webp", "./Новая%20папка%203/423-4.webp"]},
+{"sku": 424, "name": "Кошелёк Lacoste, Prada, LV, Armani, Billionaire ORIGINAL", "price": 4699, "desc": "Кошельки с отделениями для карт и купюр. Чёрный цвет. Подлинность заявлена поставщиком, не проверена.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/424-1.webp", "./Новая%20папка%203/424-2.webp", "./Новая%20папка%203/424-3.webp", "./Новая%20папка%203/424-4.webp", "./Новая%20папка%203/424-5.webp", "./Новая%20папка%203/424-6.webp", "./Новая%20папка%203/424-7.webp", "./Новая%20папка%203/424-8.webp", "./Новая%20папка%203/424-9.webp"]},
 
-function renderProduct(p) {
+{"sku": 419, "name": "Рюкзак Nike красный Premium реплика", "price": 1599, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/419-1.webp", "./Новая%20папка%203/419-2.webp", "./Новая%20папка%203/419-3.webp", "./Новая%20папка%203/419-4.webp"]},
+{"sku": 418, "name": "Сумка Lacoste Premium реплика", "price": 1799, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/418-1.webp", "./Новая%20папка%203/418-2.webp", "./Новая%20папка%203/418-3.webp"]},
+{"sku": 417, "name": "Сумка женская Coach Premium реплика", "price": 3499, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/417-1.webp", "./Новая%20папка%203/417-2.webp", "./Новая%20папка%203/417-3.webp"]},
+{"sku": 416, "name": "Сумка женская Pinko Premium реплика", "price": 3699, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/416-1.webp", "./Новая%20папка%203/416-2.webp"]},
+{"sku": 415, "name": "Рюкзак Jordan Premium реплика", "price": 2599, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/415-1.webp", "./Новая%20папка%203/415-2.webp"]},
+{"sku": 414, "name": "Сумка Zara Premium реплика", "price": 2000, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/414-1.webp", "./Новая%20папка%203/414-2.webp", "./Новая%20папка%203/414-3.webp", "./Новая%20папка%203/414-4.webp", "./Новая%20папка%203/414-5.webp"]},
+{"sku": 413, "name": "Сумка мужская Lacoste большая Premium реплика", "price": 2499, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/413-1.webp", "./Новая%20папка%203/413-2.webp", "./Новая%20папка%203/413-3.webp", "./Новая%20папка%203/413-4.webp", "./Новая%20папка%203/413-5.webp", "./Новая%20папка%203/413-6.webp", "./Новая%20папка%203/413-7.webp"]},
+{"sku": 412, "name": "Сумка Amiri Premium реплика", "price": 1499, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/412-1.webp", "./Новая%20папка%203/412-2.webp", "./Новая%20папка%203/412-3.webp", "./Новая%20папка%203/412-4.webp"]},
+{"sku": 411, "name": "Сумка женская Guess Premium реплика", "price": 2999, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/411-1.webp", "./Новая%20папка%203/411-2.webp", "./Новая%20папка%203/411-3.webp", "./Новая%20папка%203/411-4.webp", "./Новая%20папка%203/411-5.webp", "./Новая%20папка%203/411-6.webp", "./Новая%20папка%203/411-7.webp"]},
+{"sku": 410, "name": "Сумка большая Jordan замшевая Premium реплика", "price": 3099, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/410-1.webp", "./Новая%20папка%203/410-2.webp", "./Новая%20папка%203/410-3.webp"]},
+{"sku": 40, "name": "Сумка мужская Lacoste, Hermes, Coach, Armani Premium реплика", "price": 1799, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/40-1.webp", "./Новая%20папка%203/40-2.webp", "./Новая%20папка%203/40-3.webp"]},
+{"sku": 408, "name": "Сумка мужская Hermes Premium реплика", "price": 2199, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/408-1.webp", "./Новая%20папка%203/408-2.webp", "./Новая%20папка%203/408-3.webp", "./Новая%20папка%203/408-4.webp", "./Новая%20папка%203/408-5.webp", "./Новая%20папка%203/408-6.webp", "./Новая%20папка%203/408-7.webp", "./Новая%20папка%203/408-8.webp"]},
+{"sku": 407, "name": "Сумка Jordan Limited большая Premium реплика", "price": 2999, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/407-1.webp", "./Новая%20папка%203/407-2.webp", "./Новая%20папка%203/407-3.webp"]},
+{"sku": 406, "name": "Сумка мужская Guess Premium реплика", "price": 1749, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/406-1.webp", "./Новая%20папка%203/406-2.webp", "./Новая%20папка%203/406-3.webp", "./Новая%20папка%203/406-4.webp"]},
+{"sku": 405, "name": "Сумка Goyard Premium реплика", "price": 1799, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/405-1.webp", "./Новая%20папка%203/405-2.webp", "./Новая%20папка%203/405-3.webp", "./Новая%20папка%203/405-4.webp", "./Новая%20папка%203/405-5.webp", "./Новая%20папка%203/405-6.webp", "./Новая%20папка%203/405-7.webp", "./Новая%20папка%203/405-8.webp", "./Новая%20папка%203/405-9.webp"]},
+{"sku": 404, "name": "Сумка Karl Lagerfeld Premium реплика", "price": 2499, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/404-1.webp", "./Новая%20папка%203/404-2.webp", "./Новая%20папка%203/404-3.webp", "./Новая%20папка%203/404-4.webp", "./Новая%20папка%203/404-5.webp", "./Новая%20папка%203/404-6.webp", "./Новая%20папка%203/404-7.webp"]},
+{"sku": 403, "name": "Сумка Burberry Premium реплика", "price": 1699, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/403-1.webp", "./Новая%20папка%203/403-2.webp", "./Новая%20папка%203/403-3.webp", "./Новая%20папка%203/403-4.webp"]},
+{"sku": 402, "name": "Сумка Christian Dior Premium реплика", "price": 1999, "desc": "Реплика. Размеры, материал и наличие уточняйте перед заказом.", "category": "Сумки и ремни", "photos": ["./Новая%20папка%203/402-1.webp", "./Новая%20папка%203/402-2.webp"]},
 
-    const card = document.createElement("article");
 
-    card.className = "card";
+      // ТОВАР №1
 
-    card.innerHTML = `
-        <img class="cover"
-             loading="lazy"
-             alt="${p.name}">
+      {
+        sku: 292,
+        name: "Очки Ray-Ban Meta Wayfarer Gen 2 Premium реплика",
+        price: 8559,
+        desc: "Очки с камерой. Характеристики уточняйте перед заказом.",
+        photos: photos(292, 4)
+      },
 
-        <span class="sku">
-            Арт. ${p.sku}
-        </span>
+      // ТОВАР №2
 
-        <h3>${p.name}</h3>
+      {
+        sku: 293,
+        name: "Стайлер Dyson Airwrap Complete Long HS08",
+        price: 10590,
+        desc: "Стайлер с насадками.",
+        photos: photos(293, 7)
+      },
 
-        <div class="price">
-            ${money(p.price)}
-        </div>
+      // ТОВАР №3
 
-        <button>
-            Подробнее · ${p.photos.length} фото
-        </button>
-    `;
+      {
+        sku: 294,
+        name: "Наушники MAJOR 5 Premium реплика",
+        price: 5500,
+        desc: "Накладные наушники.",
+        photos: photos(294, 4)
+      },
 
-    const img = card.querySelector("img");
+      // ТОВАР №4
 
-    loadPhoto(img, p.photos[0]);
+      {
+        sku: 295,
+        name: "AirPods Pro 3 Premium реплика",
+        price: 1560,
+        desc: "Беспроводные наушники с кейсом.",
+        photos: photos(295, 8)
+      },
 
-    img.onclick = () => openProduct(p);
+      // ТОВАР №5
 
-    card.querySelector("button").onclick =
-        () => openProduct(p);
+      {
+        sku: 296,
+        name: "Apple 5000 mAh",
+        price: 1099,
+        desc: "Внешний аккумулятор.",
+        photos: photos(296, 4)
+      },
 
-    $("cards").append(card);
+      // ТОВАР №6
 
-}
+      {
+        sku: 297,
+        name: "Кабель Type-C",
+        price: 450,
+        desc: "Кабель для зарядки.",
+        photos: photos(297, 6)
+      },
 
-// ============================================
-// ОТОБРАЖЕНИЕ КАТАЛОГА И ПОИСК
-// ============================================
+      // ТОВАР №7
 
-function render() {
+      {
+        sku: 298,
+        name: "Зарядка MagSafe Premium реплика",
+        price: 459,
+        desc: "Магнитная беспроводная зарядка.",
+        photos: photos(298, 5)
+      },
 
-    const query = $("search")
+      // ТОВАР №8
+
+      {
+        sku: 332,
+        name: "Уличная камера видеонаблюдения",
+        price: 3299,
+        desc: "Заявлено: 6 Мп, Wi-Fi, поворот 355°/90°, ночное видение, карта памяти до 128 ГБ.",
+        photos: photos(332, 6)
+      },
+
+      // ТОВАР №9
+
+      {
+        sku: 334,
+        name: "Чехол на AirPods 2, Pro, 3, 4 Premium реплика",
+        price: 249,
+        desc: "Силиконовые чехлы разных цветов.",
+        photos: photos(334, 3)
+      },
+
+      // ТОВАР №10
+
+      {
+        sku: 331,
+        name: "Кожаный кардхолдер Premium реплика",
+        price: 600,
+        desc: "Магнитное крепление, на 2–3 карты, 12 цветов по данным поставщика.",
+        photos: photos(331, 2)
+      },
+
+      // ТОВАР №11
+
+      {
+        sku: 291,
+        name: "Геймпад для Sony PS5 Premium реплика",
+        price: 4999,
+        desc: "Разные варианты оформления.",
+        photos: photos(291, 4)
+      },
+
+      // ТОВАР №12
+
+      {
+        sku: 290,
+        name: "Беспроводные наушники Buds Pro4 Premium реплика",
+        price: 2499,
+        desc: "Сенсорное управление, зарядный кейс USB-C.",
+        photos: photos(290, 7)
+      },
+
+      // ТОВАР №13
+
+      {
+        sku: 289,
+        name: "Часы Apple Watch 11 Premium реплика",
+        price: 2399,
+        desc: "Смарт-часы, таймер, секундомер, спортивные режимы.",
+        photos: photos(289, 8)
+      },
+
+      // ТОВАР №14
+
+      {
+        sku: 288,
+        name: "Беспроводной геймпад Sony PS4 Premium реплика",
+        price: 1999,
+        desc: "Разные варианты оформления.",
+        photos: photos(288, 2)
+      },
+
+      // ТОВАР №15
+
+      {
+        sku: 287,
+        name: "AirPods Pro 4 Premium реплика",
+        price: 1999,
+        desc: "Беспроводные наушники. Заявлены шумоподавление и беспроводная зарядка.",
+        photos: photos(287, 6)
+      },
+
+      // ТОВАР №16
+
+      {
+        sku: 299,
+        name: "Беспроводная зарядка 3 в 1",
+        price: 1699,
+        desc: "Для совместимых телефона, часов и наушников.",
+        photos: photos(299, 3)
+      },
+
+      // ТОВАР №17
+
+      {
+        sku: 286,
+        name: "Беспроводная колонка JBL FLIP6 Premium реплика",
+        price: 2999,
+        desc: "Заявлено: 30 Вт, Bluetooth 5.1, до 12 часов, IP67.",
+        photos: photos(286, 3)
+      },
+
+      // ТОВАР №18
+
+      {
+        sku: 285,
+        name: "Сушилка для обуви",
+        price: 1559,
+        desc: "Заявлено: 48 °C, таймер, сушка от 20 минут до 2 часов, УФ-обработка.",
+        photos: photos(285, 4)
+      }
+
+    ];
+
+    // ========================================
+    // ОСНОВНЫЕ ПЕРЕМЕННЫЕ
+    // ========================================
+
+    const $ = id => document.getElementById(id);
+
+    let tech = false;
+    let activeCategory = "";
+    let current = null;
+    let index = 0;
+
+    const money = n =>
+      n.toLocaleString("ru-RU") + " ₽";
+
+    // ========================================
+    // ЗАКАЗ ЧЕРЕЗ TELEGRAM
+    // ========================================
+
+    const order = (name, sku) =>
+      "https://t.me/kronzzz?text=" +
+      encodeURIComponent(
+        "Здравствуйте! Хочу заказать: " +
+        name +
+        (sku ? " (арт. " + sku + ")" : "")
+      );
+
+    // ========================================
+    // ОТОБРАЖЕНИЕ КАТАЛОГА
+    // ========================================
+
+    function render() {
+
+      const q = $("search")
         .value
         .trim()
         .toLowerCase();
 
-    $("cards").replaceChildren();
+      $("cards").replaceChildren();
 
-    $("back").hidden =
-        !activeCategory && !query;
+      $("back").hidden = !tech && !q;
 
-    let count = 0;
+      $("sectionTitle").textContent = q
+        ? "Результаты поиска"
+        : tech
+          ? activeCategory
+          : "Все категории";
 
-    if (query) {
+      let count = 0;
 
-        $("sectionTitle").textContent =
-            "Результаты поиска";
+      // Отображение категорий
 
-        const found = products.filter(p => {
+      if (!tech) {
 
-            const text = [
-                p.name,
-                p.sku,
-                p.category,
-                p.desc
-            ].join(" ").toLowerCase();
+        for (const [emoji, name, price] of categories) {
 
-            return text.includes(query);
+          if (q && !name.toLowerCase().includes(q)) {
+            continue;
+          }
 
-        });
+          const c = document.createElement("article");
 
-        found.forEach(p => {
+          c.className = "card";
 
-            renderProduct(p);
-            count++;
+          c.innerHTML = `
+            <div class="emoji">${emoji}</div>
+            <h3>${name}</h3>
+            <div class="price">
+              ${price === null ? "Цена уточняется" : "от " + money(price)}
+            </div>
+          `;
 
-        });
+          const a = document.createElement(
+            ["Различная техника", "Сумки и ремни", "Для дома"].includes(name)
+              ? "button"
+              : "a"
+          );
 
-    } else if (activeCategory) {
+          a.className = "btn";
 
-        const category = categories.find(
-            c => c[1] === activeCategory
-        );
+          a.textContent =
+            ["Различная техника", "Сумки и ремни", "Для дома"].includes(name)
+              ? "Открыть каталог"
+              : "Уточнить ассортимент";
 
-        $("sectionTitle").textContent =
-            (category ? category[0] + " " : "") +
-            activeCategory;
+          if (["Различная техника", "Сумки и ремни", "Для дома"].includes(name)) {
 
-        products
-            .filter(p => p.category === activeCategory)
-            .forEach(p => {
+            a.onclick = () => {
+              tech = true;
+              activeCategory = name;
+              $("search").value = "";
+              render();
+            };
 
-                renderProduct(p);
-                count++;
+          } else {
 
-            });
+            a.href = order(name);
 
-    } else {
+          }
 
-        $("sectionTitle").textContent =
-            "Все категории";
+          c.append(a);
+          $("cards").append(c);
 
-        categories.forEach(category => {
+          count++;
+        }
+      }
 
-            renderCategory(category);
-            count++;
+      // Отображение товаров
 
-        });
+      if (tech || q) {
 
+        for (const p of products) {
+          if (tech && !q && (p.category || "Различная техника") !== activeCategory) continue;
+
+          const searchText =
+            p.name + " " + p.sku + " " + p.desc + " " + (p.category || "Различная техника");
+
+          if (
+            q &&
+            !searchText.toLowerCase().includes(q)
+          ) {
+            continue;
+          }
+
+          const c = document.createElement("article");
+
+          c.className = "card";
+
+          c.innerHTML = `
+            <img
+              class="cover"
+              loading="lazy"
+              alt="${p.name}"
+            >
+
+            <span class="sku">
+              Арт. ${p.sku}
+            </span>
+
+            <h3>${p.name}</h3>
+
+            <div class="price">
+              ${money(p.price)}
+            </div>
+
+            <button>
+              Подробнее · ${p.photos.length} фото
+            </button>
+          `;
+
+          c.querySelector("img").src = p.photos[0];
+
+          c.querySelector("img").onclick =
+          c.querySelector("button").onclick =
+            () => openProduct(p);
+
+          $("cards").append(c);
+
+          count++;
+        }
+      }
+
+      $("empty").hidden = count > 0;
     }
 
-    $("empty").hidden = count > 0;
+    // ========================================
+    // ОТКРЫТИЕ КАРТОЧКИ ТОВАРА
+    // ========================================
 
-}
+    function openProduct(p) {
 
-// ============================================
-// ОТКРЫТИЕ ТОВАРА
-// ============================================
+      current = p;
+      index = 0;
 
-function openProduct(p) {
+      $("productTitle").textContent = p.name;
 
-    currentProduct = p;
+      $("details").textContent = p.desc;
 
-    photoIndex = 0;
-
-    $("productTitle").textContent = p.name;
-
-    $("details").textContent =
-        p.desc ||
-        "Размеры, материал и наличие уточняйте перед заказом.";
-
-    $("article").textContent =
+      $("article").textContent =
         "Артикул: " + p.sku;
 
-    $("cost").textContent =
-        money(p.price);
+      $("cost").textContent = money(p.price);
 
-    $("order").href =
-        orderLink(p.name, p.sku);
+      $("order").href = order(p.name, p.sku);
 
-    $("thumbs").replaceChildren();
+      $("thumbs").replaceChildren();
 
-    p.photos.forEach((src, i) => {
+      p.photos.forEach((src, i) => {
 
-        const button = document.createElement("button");
+        const b = document.createElement("button");
 
-        button.setAttribute(
-            "aria-label",
-            "Фото " + (i + 1)
+        b.setAttribute(
+          "aria-label",
+          "Фото " + (i + 1)
         );
 
-        const img = new Image();
+        const im = new Image();
 
-        img.alt = "Фото " + (i + 1);
+        im.src = src;
+        im.alt = "";
 
-        loadPhoto(img, src);
+        b.append(im);
 
-        button.append(img);
-
-        button.onclick = () => {
-
-            photoIndex = i;
-
-            showPhoto();
-
+        b.onclick = () => {
+          index = i;
+          showPhoto();
         };
 
-        $("thumbs").append(button);
+        $("thumbs").append(b);
 
-    });
+      });
 
-    showPhoto();
+      showPhoto();
 
-    $("modal").showModal();
+      $("modal").showModal();
+    }
 
-}
+    // ========================================
+    // ГАЛЕРЕЯ ФОТОГРАФИЙ
+    // ========================================
 
-// ============================================
-// ГАЛЕРЕЯ ФОТОГРАФИЙ
-// ============================================
+    function showPhoto() {
 
-function showPhoto() {
+      $("large").src = current.photos[index];
 
-    if (!currentProduct) return;
+      $("counter").textContent =
+        (index + 1) + " / " + current.photos.length;
 
-    loadPhoto(
-        $("large"),
-        currentProduct.photos[photoIndex]
-    );
+      [...$("thumbs").children].forEach((b, i) => {
 
-    $("counter").textContent =
-        (photoIndex + 1) +
-        " / " +
-        currentProduct.photos.length;
-
-    [...$("thumbs").children].forEach((button, i) => {
-
-        button.classList.toggle(
-            "active",
-            i === photoIndex
+        b.classList.toggle(
+          "active",
+          i === index
         );
 
+      });
+    }
+
+    function move(n) {
+
+      index = (
+        index +
+        n +
+        current.photos.length
+      ) % current.photos.length;
+
+      showPhoto();
+    }
+
+    $("prev").onclick = () => move(-1);
+
+    $("next").onclick = () => move(1);
+
+    $("close").onclick = () => $("modal").close();
+
+    // ========================================
+    // ПОИСК И ВОЗВРАТ В КАТАЛОГ
+    // ========================================
+
+    $("search").oninput = render;
+
+    $("back").onclick = () => {
+
+      tech = false;
+
+      $("search").value = "";
+
+      render();
+    };
+
+    // Управление галереей с клавиатуры
+
+    document.addEventListener("keydown", e => {
+
+      if (
+        $("modal").open &&
+        e.key === "ArrowRight"
+      ) {
+        move(1);
+      }
+
+      if (
+        $("modal").open &&
+        e.key === "ArrowLeft"
+      ) {
+        move(-1);
+      }
+
     });
 
-}
-
-function movePhoto(direction) {
-
-    if (!currentProduct) return;
-
-    const total = currentProduct.photos.length;
-
-    photoIndex =
-        (photoIndex + direction + total) % total;
-
-    showPhoto();
-
-}
-
-$("prev").onclick = () => movePhoto(-1);
-
-$("next").onclick = () => movePhoto(1);
-
-$("close").onclick = () => $("modal").close();
-
-// ============================================
-// ЛИСТАНИЕ ФОТО НА ТЕЛЕФОНЕ
-// ============================================
-
-let touchStart = 0;
-
-$("large").addEventListener(
-    "touchstart",
-    event => {
-
-        touchStart = event.changedTouches[0].screenX;
-
-    },
-    { passive: true }
-);
-
-$("large").addEventListener(
-    "touchend",
-    event => {
-
-        const touchEnd =
-            event.changedTouches[0].screenX;
-
-        const difference = touchStart - touchEnd;
-
-        if (difference > 45) {
-
-            movePhoto(1);
-
-        } else if (difference < -45) {
-
-            movePhoto(-1);
-
-        }
-
-    },
-    { passive: true }
-);
-
-// ============================================
-// УПРАВЛЕНИЕ С КЛАВИАТУРЫ
-// ============================================
-
-document.addEventListener("keydown", event => {
-
-    if (!$("modal").open) return;
-
-    if (event.key === "ArrowRight") {
-
-        movePhoto(1);
-
-    }
-
-    if (event.key === "ArrowLeft") {
-
-        movePhoto(-1);
-
-    }
-
-});
-
-// ============================================
-// ЗАКРЫТИЕ ГАЛЕРЕИ
-// ============================================
-
-$("modal").addEventListener("click", event => {
-
-    if (event.target !== $("modal")) return;
-
-    const rect = $("modal").getBoundingClientRect();
-
-    if (
-        event.clientX < rect.left ||
-        event.clientX > rect.right ||
-        event.clientY < rect.top ||
-        event.clientY > rect.bottom
-    ) {
-
-        $("modal").close();
-
-    }
-
-});
-
-$("modal").addEventListener("close", () => {
-
-    document.body.style.overflow = "";
-
-});
-
-// ============================================
-// ПОИСК
-// ============================================
-
-$("search").addEventListener("input", render);
-
-// ============================================
-// ВОЗВРАТ КО ВСЕМ КАТЕГОРИЯМ
-// ============================================
-
-$("back").onclick = () => {
-
-    activeCategory = "";
-
-    $("search").value = "";
+    // Запуск каталога
 
     render();
 
-};
-
-// ============================================
-// ЗАПУСК САЙТА
-// ============================================
-
-render();
-
-</script>
+  </script>
 
 </body>
 </html>
