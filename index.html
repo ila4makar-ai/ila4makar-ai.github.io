@@ -100,6 +100,8 @@ h2 {
     color: #aeb3be;
 }
 
+/* КАРТОЧКИ КАТАЛОГА */
+
 .grid {
     display: grid;
     grid-template-columns: repeat(
@@ -110,6 +112,7 @@ h2 {
 
 .card {
     background: #222328;
+    color: #ffffff;
     border: 1px solid #35363c;
     border-radius: 16px;
     padding: 16px;
@@ -128,6 +131,7 @@ h2 {
 .card h3 {
     font-size: 18px;
     margin: 0;
+    color: #ffffff;
     overflow-wrap: anywhere;
 }
 
@@ -149,6 +153,8 @@ h2 {
     font-size: 24px;
     font-weight: 800;
 }
+
+/* КНОПКИ */
 
 .btn, button {
     display: inline-block;
@@ -182,6 +188,8 @@ h2 {
     background: #484d59;
 }
 
+/* ПОИСК */
+
 .toolbar {
     display: flex;
     gap: 10px;
@@ -204,6 +212,8 @@ input {
 input:focus {
     border-color: #ff932d;
 }
+
+/* ФОТОГРАФИИ */
 
 .cover {
     width: 100%;
@@ -230,6 +240,8 @@ input:focus {
     text-align: center;
     cursor: pointer;
 }
+
+/* ГАЛЕРЕЯ */
 
 dialog {
     width: min(760px, 95vw);
@@ -293,6 +305,8 @@ dialog::backdrop {
     white-space: pre-line;
 }
 
+/* КОНТАКТЫ */
+
 #contacts {
     margin-top: 45px;
 }
@@ -330,7 +344,10 @@ a:focus-visible {
     display: none !important;
 }
 
+/* АДАПТАЦИЯ ПОД ТЕЛЕФОН */
+
 @media (max-width: 540px) {
+
     nav, main {
         padding: 12px;
     }
@@ -402,6 +419,7 @@ a:focus-visible {
         <div class="nav-links">
             <a href="#catalog">Каталог</a>
             <a href="#contacts">Контакты</a>
+
             <a href="https://t.me/marketPlus12z"
                target="_blank" rel="noopener">
                 Отзывы
@@ -415,6 +433,7 @@ a:focus-visible {
 <!-- ПРИВЕТСТВИЕ -->
 
 <section class="hero">
+
     <h1>Добро пожаловать в МаркетПлюс! 🛍️</h1>
 
     <p>
@@ -428,24 +447,28 @@ a:focus-visible {
        target="_blank" rel="noopener">
         ✈️ Заказать в Telegram
     </a>
+
 </section>
 
 <!-- КАТАЛОГ -->
 
 <section id="catalog">
+
     <h2>📦 Каталог товаров</h2>
 
     <div class="toolbar">
+
         <input
             id="search"
             type="search"
-            placeholder="Поиск по названию или артикулу"
+            placeholder="🔍 Поиск по названию или артикулу"
             aria-label="Поиск товаров"
         >
 
         <button id="back" class="secondary" hidden>
             ← Все категории
         </button>
+
     </div>
 
     <h3 id="sectionTitle">Все категории</h3>
@@ -455,17 +478,20 @@ a:focus-visible {
     <p id="empty" class="muted" hidden>
         Ничего не найдено.
     </p>
+
 </section>
 
 <!-- КОНТАКТЫ -->
 
 <section id="contacts">
+
     <h2>📞 Контакты</h2>
 
     <div class="grid">
 
         <div class="card">
             <h3>📱 Телефон</h3>
+
             <a href="tel:+79867455705">
                 +7 986 745-57-05
             </a>
@@ -473,6 +499,7 @@ a:focus-visible {
 
         <div class="card">
             <h3>✈️ Telegram</h3>
+
             <a class="telegram-name"
                href="https://t.me/kronzzz"
                target="_blank" rel="noopener">
@@ -482,6 +509,7 @@ a:focus-visible {
 
         <div class="card">
             <h3>⭐ Отзывы</h3>
+
             <a href="https://t.me/marketPlus12z"
                target="_blank" rel="noopener">
                 Читать отзывы покупателей
@@ -489,6 +517,7 @@ a:focus-visible {
         </div>
 
     </div>
+
 </section>
 
 </main>
@@ -516,6 +545,7 @@ a:focus-visible {
     </p>
 
     <div class="controls">
+
         <button id="prev" aria-label="Предыдущее фото">
             ❮
         </button>
@@ -525,6 +555,7 @@ a:focus-visible {
         <button id="next" aria-label="Следующее фото">
             ❯
         </button>
+
     </div>
 
     <div id="thumbs" class="thumbs"></div>
@@ -549,25 +580,45 @@ a:focus-visible {
 <script>
 
 // ==========================================
-// ВСЕ КАТЕГОРИИ МАГАЗИНА
+// ВСЕ 17 КАТЕГОРИЙ МАГАЗИНА
 // ==========================================
 
 const categories = [
+
     ["🧥", "Кофты мужские и женские", 1800],
+
     ["🧥", "Куртки мужские и женские", 3000],
+
     ["🧢", "Головные уборы", 400],
+
     ["👕", "Водолазки", 1200],
+
     ["👖", "Штаны", 1000],
+
     ["👖", "Джинсы", 1650],
+
     ["🩲", "Нижнее бельё", 300],
+
     ["👟", "Обувь", 2500],
+
     ["📱", "Различная техника", 250],
+
     ["🌸", "Парфюмерия", 200],
+
     ["🕶️", "Очки и аксессуары", 300],
+
     ["🧴", "Бытовая химия", 160],
+
     ["🚗", "Аксессуары для автомобиля", 250],
+
     ["🏠", "Для дома", 320],
-    ["👜", "Сумки и ремни", 500]
+
+    ["👜", "Сумки и ремни", 500],
+
+    ["🛠️", "Автотовары", 1000],
+
+    ["⌚", "Часы", 455]
+
 ];
 
 // ==========================================
@@ -575,14 +626,16 @@ const categories = [
 // ==========================================
 
 function photos(sku, count) {
+
     return Array.from(
         { length: count },
         (_, i) => `./${sku}-${i + 1}.webp`
     );
+
 }
 
 // ==========================================
-// ВСЕ ТОВАРЫ МАГАЗИНА
+// ВСЕ 36 ТОВАРОВ МАГАЗИНА
 // ==========================================
 
 const products = [
@@ -920,11 +973,19 @@ const products = [
     category: "Сумки и ремни",
     desc: "Чёрно-серый узор, съёмный плечевой ремень, металлические карабины и внутреннее отделение.",
     photos: photos(402, 2)
-}
+},
 
 // ==========================================
-// СЛЕДУЮЩИЕ КАТЕГОРИИ ДОБАВЛЯЕМ ЗДЕСЬ
+// АВТОТОВАРЫ
+// НОВЫЕ ИНСТРУМЕНТЫ ДОБАВЛЯЕМ ЗДЕСЬ
 // ==========================================
+
+
+// ==========================================
+// ЧАСЫ
+// НОВЫЕ ТОВАРЫ ДОБАВЛЯЕМ ЗДЕСЬ
+// ==========================================
+
 
 ];
 
@@ -942,10 +1003,51 @@ const money = number =>
     number.toLocaleString("ru-RU") + " ₽";
 
 // ==========================================
+// ЗАГРУЗКА ФОТОГРАФИЙ
+// ==========================================
+
+function loadPhoto(image, src, onFail) {
+
+    const filename = src.split("/").pop();
+
+    const sources = [
+        src,
+        "https://ila4makar-ai.github.io/" + filename,
+        "https://raw.githubusercontent.com/ila4makar-ai/ila4makar-ai.github.io/main/" + filename
+    ];
+
+    let attempt = 0;
+
+    image.onerror = () => {
+
+        attempt++;
+
+        if (attempt < sources.length) {
+
+            image.src = sources[attempt];
+
+        } else {
+
+            image.onerror = null;
+
+            if (onFail) onFail();
+
+        }
+    };
+
+    image.onload = () => {
+        image.onerror = null;
+    };
+
+    image.src = sources[0];
+}
+
+// ==========================================
 // ЗАКАЗ ЧЕРЕЗ TELEGRAM
 // ==========================================
 
 function orderLink(name, sku) {
+
     const message =
         "Здравствуйте! Хочу заказать: " +
         name +
@@ -953,6 +1055,7 @@ function orderLink(name, sku) {
 
     return "https://t.me/kronzzz?text=" +
         encodeURIComponent(message);
+
 }
 
 // ==========================================
@@ -968,13 +1071,21 @@ function createCategory(category) {
     ).length;
 
     const card = document.createElement("article");
+
     card.className = "card";
 
     card.innerHTML = `
         <div class="emoji">${emoji}</div>
+
         <h3>${name}</h3>
-        <div class="price">от ${money(price)}</div>
-        <p>${count ? "Товаров: " + count : "Уточняйте наличие"}</p>
+
+        <div class="price">
+            от ${money(price)}
+        </div>
+
+        <p>
+            ${count ? "Товаров: " + count : "Уточняйте наличие"}
+        </p>
     `;
 
     if (count > 0) {
@@ -984,9 +1095,13 @@ function createCategory(category) {
         button.textContent = "Открыть каталог";
 
         button.onclick = () => {
+
             activeCategory = name;
+
             $("search").value = "";
+
             render();
+
         };
 
         card.append(button);
@@ -996,12 +1111,17 @@ function createCategory(category) {
         const link = document.createElement("a");
 
         link.className = "btn";
+
         link.textContent = "Уточнить ассортимент";
+
         link.href = orderLink(name);
+
         link.target = "_blank";
+
         link.rel = "noopener";
 
         card.append(link);
+
     }
 
     return card;
@@ -1014,44 +1134,56 @@ function createCategory(category) {
 function createProduct(product) {
 
     const card = document.createElement("article");
+
     card.className = "card";
 
     const image = document.createElement("img");
 
     image.className = "cover";
+
     image.loading = "lazy";
+
     image.alt = product.name;
 
-    image.onerror = () => {
+    loadPhoto(
+        image,
+        product.photos[product.cover || 0],
+        () => {
 
-        const placeholder =
-            document.createElement("div");
+            const placeholder =
+                document.createElement("div");
 
-        placeholder.className = "photo-placeholder";
-        placeholder.textContent = "📷 Фото недоступно";
+            placeholder.className = "photo-placeholder";
 
-        placeholder.onclick = () =>
-            openProduct(product);
+            placeholder.textContent =
+                "📷 Фото недоступно";
 
-        image.replaceWith(placeholder);
-    };
+            placeholder.onclick = () =>
+                openProduct(product);
 
-    image.src =
-        product.photos[product.cover || 0];
+            image.replaceWith(placeholder);
+
+        }
+    );
 
     image.onclick = () => openProduct(product);
 
     card.append(image);
 
     const sku = document.createElement("span");
+
     sku.className = "sku";
+
     sku.textContent = "Арт. " + product.sku;
 
     const title = document.createElement("h3");
+
     title.textContent = product.name;
 
     const price = document.createElement("div");
+
     price.className = "price";
+
     price.textContent = money(product.price);
 
     const button = document.createElement("button");
@@ -1092,10 +1224,13 @@ function render() {
     if (!activeCategory && !query) {
 
         categories.forEach(category => {
+
             $("cards").append(
                 createCategory(category)
             );
+
             count++;
+
         });
 
     } else {
@@ -1109,10 +1244,13 @@ function render() {
                     .toLowerCase()
                     .includes(query)
                 ) {
+
                     $("cards").append(
                         createCategory(category)
                     );
+
                     count++;
+
                 }
             });
         }
@@ -1135,7 +1273,9 @@ function render() {
             } else if (
                 product.category !== activeCategory
             ) {
+
                 return;
+
             }
 
             $("cards").append(
@@ -1143,6 +1283,7 @@ function render() {
             );
 
             count++;
+
         });
     }
 
@@ -1156,9 +1297,11 @@ function render() {
 function openProduct(product) {
 
     currentProduct = product;
+
     photoIndex = product.cover || 0;
 
     $("productTitle").textContent = product.name;
+
     $("details").textContent = product.desc;
 
     $("article").textContent =
@@ -1183,17 +1326,28 @@ function openProduct(product) {
 
         const image = new Image();
 
-        image.src = src;
         image.alt = "Фото " + (index + 1);
+
+        loadPhoto(image, src, () => {
+
+            image.hidden = true;
+
+            button.textContent = "Фото " + (index + 1);
+
+        });
 
         button.append(image);
 
         button.onclick = () => {
+
             photoIndex = index;
+
             showPhoto();
+
         };
 
         $("thumbs").append(button);
+
     });
 
     showPhoto();
@@ -1201,6 +1355,7 @@ function openProduct(product) {
     $("modal").showModal();
 
     document.body.style.overflow = "hidden";
+
 }
 
 // ==========================================
@@ -1212,15 +1367,20 @@ function showPhoto() {
     if (!currentProduct) return;
 
     $("photoError").hidden = true;
+
     $("large").hidden = false;
 
-    $("large").onerror = () => {
-        $("large").hidden = true;
-        $("photoError").hidden = false;
-    };
+    loadPhoto(
+        $("large"),
+        currentProduct.photos[photoIndex],
+        () => {
 
-    $("large").src =
-        currentProduct.photos[photoIndex];
+            $("large").hidden = true;
+
+            $("photoError").hidden = false;
+
+        }
+    );
 
     $("counter").textContent =
         (photoIndex + 1) +
@@ -1234,6 +1394,7 @@ function showPhoto() {
                 "active",
                 index === photoIndex
             );
+
         }
     );
 }
@@ -1248,15 +1409,19 @@ function movePhoto(direction) {
         (photoIndex + direction + total) % total;
 
     showPhoto();
+
 }
 
 $("prev").onclick = () => movePhoto(-1);
+
 $("next").onclick = () => movePhoto(1);
 
 $("close").onclick = () => $("modal").close();
 
 $("modal").addEventListener("close", () => {
+
     document.body.style.overflow = "";
+
 });
 
 // ==========================================
@@ -1293,12 +1458,17 @@ document.addEventListener("keydown", event => {
     if (!$("modal").open) return;
 
     if (event.key === "ArrowRight") {
+
         movePhoto(1);
+
     }
 
     if (event.key === "ArrowLeft") {
+
         movePhoto(-1);
+
     }
+
 });
 
 // ==========================================
@@ -1314,6 +1484,7 @@ $("back").onclick = () => {
     $("search").value = "";
 
     render();
+
 };
 
 // ==========================================
