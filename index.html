@@ -761,6 +761,12 @@ dialog { background: #25241f; color: #ffffff; }
 
     function loadPhoto(img, src) {
       const file = src.split('/').pop();
+      if (src.startsWith("./автотовары/")) {
+        img.loading = "eager";
+        img.onerror = null;
+        img.src = "https://ila4makar-ai.github.io/" + encodeURIComponent("автотовары") + "/" + encodeURIComponent(file);
+        return;
+      }
       const paths = [...new Set([src, ...(src.startsWith('./home/') ? ['./'+file, './Новая%20папка%20(2)/'+file, './Новая%20папка%203/'+file] : src.startsWith('./автотовары/') ? ['./'+file, './автотовары/автотовары/'+file, './Новая%20папка%204/'+file, './Новая%20папка%20(4)/'+file] : [])])];
       let i = 0;
       img.onerror = () => {
