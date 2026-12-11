@@ -725,7 +725,7 @@
 
     function loadPhoto(img, src) {
       const file = src.split('/').pop();
-      const paths = [...new Set([src, ...(src.startsWith('./home/') ? ['./'+file, './Новая%20папка%20(2)/'+file, './Новая%20папка%203/'+file] : [])])];
+      const paths = [...new Set([src, ...(src.startsWith('./home/') ? ['./'+file, './Новая%20папка%20(2)/'+file, './Новая%20папка%203/'+file] : src.startsWith('./auto/') ? ['./'+file, './auto/auto/'+file, './Новая%20папка%204/'+file, './Новая%20папка%20(4)/'+file] : [])])];
       let i = 0;
       img.onerror = () => {
         if (++i < paths.length) img.src = paths[i];
@@ -853,13 +853,12 @@
             </button>
           `;
 
+          $("cards").append(c);
           loadPhoto(c.querySelector("img"), p.photos[0]);
 
           c.querySelector("img").onclick =
           c.querySelector("button").onclick =
             () => openProduct(p);
-
-          $("cards").append(c);
 
           count++;
         }
